@@ -33,10 +33,12 @@ TV_EX = {"SPY": "AMEX", "SOXL": "AMEX", "TSM": "NYSE", "CRCL": "NYSE", "QQQ": "N
 
 
 def fp(v):
-    """点位显示: ≥10万 用「万」取整; ≥50 取整(千分位); <50 最多 1 位小数, .0 不显示"""
+    """点位显示: ≥100万 用「万」取整; 10万~100万 用「万」保留 1 位小数; ≥50 取整(千分位); <50 最多 1 位小数, .0 不显示"""
     v = float(v)
-    if abs(v) >= 1e5:
+    if abs(v) >= 1e6:
         return f"{round(v / 1e4):,}万"
+    if abs(v) >= 1e5:
+        return f"{v / 1e4:.1f}".rstrip("0").rstrip(".") + "万"
     if abs(v) >= 50:
         return f"{v:,.0f}"
     return f"{v:.1f}".rstrip("0").rstrip(".")

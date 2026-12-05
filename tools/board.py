@@ -21,9 +21,12 @@ NEWB = '<span class="st new">NEW</span>'
 
 
 def fp(v):
+    """点位显示: ≥100万 用「万」取整; 10万~100万 用「万」保留 1 位小数; ≥50 取整(千分位); <50 最多 1 位小数, .0 不显示"""
     v = float(v)
-    if abs(v) >= 1e5:
+    if abs(v) >= 1e6:
         return f"{round(v / 1e4):,}万"
+    if abs(v) >= 1e5:
+        return f"{v / 1e4:.1f}".rstrip("0").rstrip(".") + "万"
     if abs(v) >= 50:
         return f"{v:,.0f}"
     return f"{v:.1f}".rstrip("0").rstrip(".")
@@ -257,7 +260,7 @@ if readf(a.div):
 H.append(f'''<div class="foot"><b>口径</b>：形态盈亏比 =（目标2 − 入场）÷（入场 − 止损），≥2R 才列；只在通道下半部（对数位置 ≤50%）且有独立支撑处做多，不在上沿做多；
 现价高于入场 10% 以上不列；止损放在入场依托的支撑下方，盘中跌破即出（股票、加密相同）；⚡ = 昨天的止损被今天下影线扫掉、收盘收回。
 支撑位：入场 = 支撑 + 0.1ATR，止损 = 支撑 − 0.5ATR（多次测试的支撑 −0.8ATR），≥2.5R 才列。<br>
-<b>价格</b>：≥10万 用「万」取整，≥50 取整，&lt;50 最多 1 位小数 · 现价为最近一个已收盘交易日{(f"（{data_d[5:]}）") if data_d else ""}，加密为台北 07:50 时的 UTC 日K</div>
+<b>价格</b>：≥100万 用「万」取整，10万~100万 用「万」保留 1 位小数，≥50 取整，&lt;50 最多 1 位小数 · 现价为最近一个已收盘交易日{(f"（{data_d[5:]}）") if data_d else ""}，加密为台北 07:50 时的 UTC 日K</div>
 </div></body></html>''')
 page = "\n".join(H)
 open(a.out + ".html", "w", encoding="utf-8").write(page)
