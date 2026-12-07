@@ -234,7 +234,7 @@ if AL:
         dn = x["side"] == "down"
         H.append(f'<div class="row alr{"" if dn else " au"}{" push" if x.get("push") else ""}"><div class="r1"><span class="no a">{E(x["id"])}</span>'
                  f'<span class="tk">{E(x["code"])}</span><span class="src {"s-a" if dn else "s-u"}">{"下跌" if dn else "上涨"}一级 · '
-                 f'{"地板" if dn else "天花板"} {fp(x["level"])}</span><span class="st {achip(x)}">{E(x["chip"])}</span>'
+                 f'{"地板" if dn else "天花板"} {fp(x["level"])}{E(x.get("sch_tag", ""))}</span><span class="st {achip(x)}">{E(x["chip"])}</span>'
                  f'<span class="rr {"rd" if dn else "gn"}">距 {pct(x["dist"])}</span></div><div class="r2">{x["r2"]}</div></div>')
 H.append(f'<div class="grp"><span class="gt g-p">形态扫描</span><span class="gn">{len(items)} 只 · 主观画线 · 通道下半部</span></div>')
 if not items:
@@ -286,7 +286,7 @@ for x in AL:
 <span class="nm">{E(x.get("name", ""))}</span><span class="st {"dn" if dn else "up"}">{"下跌" if dn else "上涨"}一级</span><span class="st {achip(x)}">{E(x["chip"])}</span>
 <span class="rr {"rd" if dn else "gn"}">距{lvn} {pct(x["dist"])}</span></div>
 <div class="px"><div><div class="lab">现价（{E(x["date"][5:])} 收盘）</div><div class="v">{fp(x["px"])}{chg_h}</div></div>
-<div class="rt">{lvn} <b>{fp(x["level"])}</b>（{deep["d"][5:]} 针尾）<br>{len(tch)} 触点 · {tch[0]["d"][5:]} → {tch[-1]["d"][5:]} · 跨 {x["span"]} 天<br>
+<div class="rt">{lvn} <b>{fp(x["level"])}</b>{E(x.get("sch_tag", ""))}（{deep["d"][5:]} 针尾）<br>{len(tch)} 触点 · {tch[0]["d"][5:]} → {tch[-1]["d"][5:]} · 跨 {x["span"]} 天<br>
 离 2 年{"高" if dn else "低"}点 <b>{pct(x["ddx"])}</b>{" · 200 日线向下" if dn and x["sl200"] < 0 else ""}</div></div>
 <div class="tags">{"".join(f"<span>{E(t)}</span>" for t in tags)}</div>
 <div class="lv"><div class="{"tr" if dn else "tu"}">触发<b>{fp(e["trigger"])}</b><i>收盘{"跌破" if dn else "站上"}即触发</i></div>
