@@ -56,11 +56,25 @@ def tvsym(s):
     return TV_EX.get(s, "NASDAQ") + ":" + s
 
 
+def bar_hours(gen, day):
+    """feed 生成时, 那根 UTC 日K(day)已经走了几小时; 解析失败返回 0"""
+    try:
+        g = datetime.fromisoformat(gen).astimezone(timezone.utc)
+        return (g - datetime.strptime(day, "%Y-%m-%d").replace(tzinfo=timezone.utc)).total_seconds() / 3600
+    except Exception:
+        return 0
+
+
 def load(repo):
     B = json.load(open(f"{repo}/bars.json", encoding="utf-8"))
-    F = {i["sym"]: i for i in json.load(open(f"{repo}/feed.json", encoding="utf-8"))["items"]}
-    for s, v in B["items"].items():          # 加密: bars 去掉了未收盘的 UTC 日K, 用 feed 的当日 K 补上
-        if s.endswith("-USD") and s in F and F[s].get("bar") and v["t"][-1] < F[s]["date"]:
+    FJ = json.load(open(f"{repo}/feed.json", encoding="utf-8"))
+    F = {i["sym"]: i for i in FJ["items"]}
+    gen = (FJ.get("meta") or {}).get("generated", "")
+    # 加密: bars 去掉了未收盘的 UTC 日K。feed 的当日K 已走满 ≥20 小时(07:50 推送, 差 10 分钟收盘)才补上;
+    # 08:30 推送时 bars 已含昨天的完整K线, feed 那根只走了半小时, 不补(否则昨日计划只对照这半小时K线, 漏掉整天)
+    for s, v in B["items"].items():
+        if s.endswith("-USD") and s in F and F[s].get("bar") and v["t"][-1] < F[s]["date"] \
+                and bar_hours(gen, F[s]["date"]) >= 20:
             b = F[s]["bar"]
             for k, x in zip("tohlcv", [F[s]["date"], b["o"], b["h"], b["l"], b["c"], b.get("v", 0)]):
                 v[k] = v[k] + [x]
@@ -79,6 +93,12 @@ def load(repo):
 
 def today():
     return datetime.now(TZ).date().isoformat()
+
+
+def chg_of(v):
+    """最后一根收盘相对前一根的涨跌%(按 bars, 与图上的收盘一致; feed 的 chg 在 08:30 推送时是韩股盘中)"""
+    c = v["c"]
+    return round((c[-1] / c[-2] - 1) * 100, 2) if len(c) >= 2 and c[-2] else None
 
 
 def muted(mute):
@@ -233,7 +253,7 @@ def cmd_grid(repo, out):
             note = {"sweep": f" · ⚡扫止损收回(最低 {fp(oc.get('low', 0))} < 止损 {fp(it['stop'])}, 收 {fp(c)})",
                     "stop": f" · 止损出局(最低 {fp(oc.get('low', 0))} ≤ {fp(it['stop'])})", "t2": " · 到目标2",
                     "t1": " · 到目标1", "fill": " · 已成交", "none": ""}[oc["kind"]]
-        chg = F.get(s, {}).get("chg")
+        chg = chg_of(v)
         print(f"{s:10s} {v['t'][-1]} 收 {fp(c):>8s} {'' if chg is None else f'{chg:+.1f}%':>7s}{info}{note}"
               + (f" · 昨日计划 入{fp(it['entry'])} 损{fp(it['stop'])} 标2 {fp(it['t2'])}" if it and it.get("entry") else ""))
         h_, l_, n_ = D["h"], D["l"], len(D["c"])
@@ -362,7 +382,7 @@ def cmd_build(repo, plans_fn, out):
             dd = (datetime.fromisoformat(earn).date() - gen.date()).days
             ew = dd <= 14; en = ("Yahoo 预估日期" if v.get("earn_est") else "")
         it = dict(sym=s, code=code(s), name=CN.get(s, v.get("name", "")), group="形态", status=status, status_note=note,
-                  new=s not in P, tags=p.get("tags", []), date=v["t"][-1][5:], px=px, chg=F.get(s, {}).get("chg"),
+                  new=s not in P, tags=p.get("tags", []), date=v["t"][-1][5:], px=px, chg=chg_of(v),
                   entry_label="入场", entry=e, stop=st, stop_note=f"−{R / e * 100:.1f}%", t1=t1, t2=t2, rr=round(rr, 2), rr1=round(rr1, 2),
                   pos=round(pos, 3), lo=C["lo"], up=C["up"], why=p.get("why", ""), pat=p.get("pat", ""),
                   earn=earn, earn_note=en, earn_warn=ew, summary=p.get("summary", ""), chart=f"charts/{code(s)}.png",
