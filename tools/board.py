@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """机会总榜(晨报合成 E 段): 头部 → 总榜(先形态、后支撑位, 组内按盈亏比) → 形态卡片(每只带图) → 事件驱动 → 分红套利 → 口径
 python3 board.py --out 总图.png --pat <目录: patterns.json + charts/> --bars bars.json --scan scan.md
-                 [--event event.png] [--event-text event.txt] [--div dividend.md] [--note "额外一行"]
+                 [--event event.png] [--event-text event.txt] [--div dividend.md] [--note "额外一行"] [--alerts <alert.py 输出目录>]
 任何一段缺失都自动跳过或改用文字; 宽 1206px(iPhone 竖屏 402pt @3x)"""
 import argparse, html, json, os, re
 from datetime import datetime, timedelta, timezone, date
@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True)
-for k in ("pat", "bars", "scan", "base-text", "event", "event-text", "div", "note"):
+for k in ("pat", "bars", "scan", "base-text", "event", "event-text", "div", "note", "alerts"):
     ap.add_argument("--" + k, default="")
 a = ap.parse_args()
 E = html.escape
@@ -109,6 +109,13 @@ for x in SUP:
     if any(it["sym"] == x["sym"] for it in items):
         dup[x["sym"]] = x
 SUP = [x for x in SUP if x["sym"] not in dup]
+# 形态警报(alert.py 输出): 没有文件或没有警报时整张图和以前完全一样
+AL = []
+if a.alerts and os.path.exists(os.path.join(a.alerts, "alerts.json")):
+    try:
+        AL = json.load(open(os.path.join(a.alerts, "alerts.json"), encoding="utf-8")).get("items", [])
+    except Exception:
+        AL = []
 
 
 def earn_txt(e, est=False, short=False):
@@ -176,19 +183,59 @@ body{width:1206px;background:#0b0e11;color:#eaecef;font-family:"Inter","Noto San
 .mrow{background:#1E2329;border-radius:20px;padding:18px 24px;margin:14px 0}.mrt{font-size:34px;font-weight:700;color:#F0B90B;margin-bottom:6px}
 .kvs{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px}.kv{font-size:28px;color:#EAECEF;line-height:1.45}.kv label{color:#848E9C;margin-right:10px}
 .foot{font-size:24px;line-height:1.7;color:#5e6673;padding:10px 0 40px}.foot b{color:#848e9c}"""
+CSS_AL = """.l5::before{color:#f6465d}.sub b.rd{color:#f6465d}
+.g-a{background:#3a1820;color:#ff6b81}.s-a{background:#3a1820;color:#ff8a9a}.s-u{background:#0f3b2b;color:#2ee59d}
+.no.a{color:#f6465d}.rr.rd{background:#3a1820;color:#f6465d}.rr.gn{background:#0f3b2b;color:#0ecb81}
+.st.dn{background:#3a1820;color:#ff6b81}.st.up{background:#0f3b2b;color:#2ee59d}.st.ent{background:#3a3110;color:#f0b90b}
+.st.brk{background:#f6465d;color:#fff}.st.upb{background:#0ecb81;color:#0b0e11}
+.st.ok2{background:#5a1d27;color:#fff;border:2px solid #f6465d}.st.ok3{background:#0f3b2b;color:#fff;border:2px solid #0ecb81}
+.alr{background:linear-gradient(90deg,rgba(246,70,93,.13),rgba(246,70,93,0) 70%);border-radius:18px;margin:4px -18px 0;padding:20px 18px!important}
+.alr.au{background:linear-gradient(90deg,rgba(14,203,129,.12),rgba(14,203,129,0) 70%)}.alr.push{box-shadow:inset 0 0 0 3px #f6465d}.alr.au.push{box-shadow:inset 0 0 0 3px #0ecb81}
+.sec.red::before{background:#f6465d}
+.hist{margin-top:18px;font-size:26px;color:#d9c9f5;background:rgba(155,123,255,.09);border:2px solid #3a3157;border-radius:14px;padding:12px 18px;line-height:1.5}
+.lv .tr b{color:#f6465d}.lv .tu b{color:#0ecb81}.lv .rt2 b{color:#26c0a8}.lv .gy b{color:#b7bdc6}"""
+ACHIP = {"持续中": "obs", "首次进入": "ent", "离开后重新进入": "ent", "收盘跌破": "brk", "收盘站上": "upb", "规则A二次站上": "upb",
+         "确认失败": "obs", "规则A作废": "obs"}
 
+
+def achip(x):
+    if x["state"] == "确认成功":
+        return "ok2" if x["side"] == "down" else "ok3"
+    return ACHIP.get(x["state"], "obs")
+
+
+def alert_head():
+    if not AL:
+        return ""
+    p = sum(1 for x in AL if x.get("push"))
+    return f'<b class="rd">🚨 {len(AL)} 条警报{f"（今日新 {p}）" if p else ""}</b> · '
+
+
+ALFOOT = ("<b>形态警报</b>：地板型破位 / 天花板突破（2026-12-07 定稿），触点看针尾、破位看收盘；加密双向，一级 BTC 7% / 其他 8%，上涨突破确认失败后 10 天内可再确认一次；"
+          "股票只看上涨，一级 5%；持续中的每天显示，确认后显示到回踩挂单期结束；走势预测按认可案例统计。<br>\n") if AL else ""
 data_d = meta.get("bars_date") or max((v["t"][-1] for s, v in bars.items() if not s.endswith("-USD")), default="")
 n_all = len(items) + len(SUP)
 st_all = [it["status"] for it in items] + [sup_status(x)[0] for x in SUP]
-H = [f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="wrap">',
+H = [f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}{CSS_AL if AL else ""}</style></head><body><div class="wrap">',
      '<div class="kicker">机会总榜 · 形态 + 支撑位</div>', f'<div class="date">{NOW:%Y-%m-%d %H:%M}</div>',
-     f'<div class="sub"><b>{n_all} 只</b> ≥2R（按目标2） · 形态 {len(items)} · 支撑位 {len(SUP)}</div>', '<div class="legend">']
+     f'<div class="sub">{alert_head()}<b>{n_all} 只</b> ≥2R（按目标2） · 形态 {len(items)} · 支撑位 {len(SUP)}</div>', '<div class="legend">']
+if AL:
+    H.append(f'<span class="l5">警报 {len(AL)}</span>')
 for lab, cls in (("可进场", "l1"), ("扫止损收回", "l2"), ("等回踩", "l3")):
     if st_all.count(lab):
         H.append(f'<span class="{cls}">{"⚡ " if lab == "扫止损收回" else ""}{lab} {st_all.count(lab)}</span>')
 if data_d:
     H.append(f'<span class="l4">数据 {data_d[5:]} 收盘</span>')
-H.append('</div><div class="hr"></div><div class="sec">总榜 <small>先形态、后支撑位 · 组内按盈亏比排序</small></div><div class="rank">')
+H.append('</div><div class="hr"></div><div class="sec">总榜 <small>' + ('警报置顶 · 再形态、后支撑位' if AL else '先形态、后支撑位')
+         + ' · 组内按盈亏比排序</small></div><div class="rank">')
+if AL:
+    H.append(f'<div class="grp"><span class="gt g-a">形态警报</span><span class="gn">{len(AL)} 条 · 地板型破位 / 天花板突破</span></div>')
+    for x in AL:
+        dn = x["side"] == "down"
+        H.append(f'<div class="row alr{"" if dn else " au"}{" push" if x.get("push") else ""}"><div class="r1"><span class="no a">{E(x["id"])}</span>'
+                 f'<span class="tk">{E(x["code"])}</span><span class="src {"s-a" if dn else "s-u"}">{"下跌" if dn else "上涨"}一级 · '
+                 f'{"地板" if dn else "天花板"} {fp(x["level"])}</span><span class="st {achip(x)}">{E(x["chip"])}</span>'
+                 f'<span class="rr {"rd" if dn else "gn"}">距 {pct(x["dist"])}</span></div><div class="r2">{x["r2"]}</div></div>')
 H.append(f'<div class="grp"><span class="gt g-p">形态扫描</span><span class="gn">{len(items)} 只 · 主观画线 · 通道下半部</span></div>')
 if not items:
     H.append(f'<div class="empty">{E(a.note or "今日无符合条件的形态机会")}</div>')
@@ -222,6 +269,32 @@ if skip or meta.get("muted"):
         txt += ("；" if txt else "") + "屏蔽中 " + "、".join(code(s) for s in meta["muted"])
     H.append(f'<div class="miss"><b>形态未入选</b>：{txt}</div>')
 H.append('</div>')
+if AL:
+    H.append('<div class="hr"></div><div class="sec red">形态警报 <small>地板型破位 / 天花板突破 · 规则已定稿 · 状态变化时推送</small></div>')
+for x in AL:
+    dn = x["side"] == "down"; lvn = "地板" if dn else "天花板"; e = x["exec"]; tch = x["touches"]
+    deep = (min if dn else max)(tch, key=lambda z: z["p"])
+    chg = x.get("chg")
+    chg_h = f'<small class="{"dn" if chg < 0 else ""}">{pct(chg)}</small>' if chg is not None else ""
+    chart = os.path.abspath(os.path.join(a.alerts, os.path.basename(x["chart"]))) if x.get("chart") else ""
+    tags = [f'{len(tch)} 触点', f'一级 ≤{x["th"] * 100:.0f}%'] + ([f'{x["since"][5:]} 进入一级'] if x.get("since") else []) \
+        + ([f'{"破位" if dn else "突破"} {x["brk"][5:]}'] if x.get("brk") else [])
+    ent_v = fp(x["entry_close"]) if x.get("entry_close") else ("破位收盘" if dn else "突破收盘")
+    ent_s = f'{x["entry"][5:]} 收盘' if x.get("entry") else "当天收盘价"
+    rt_s = f'到 {x["retest_until"][5:]}' if x.get("retest_until") else ("破位后挂 1–7 天" if dn else "突破后挂 1–7 天")
+    H.append(f'''<div class="card" style="--ac:{"#f6465d" if dn else "#0ecb81"}"><div class="h"><span class="no a">{E(x["id"])}</span><span class="tk">{E(x["code"])}</span>
+<span class="nm">{E(x.get("name", ""))}</span><span class="st {"dn" if dn else "up"}">{"下跌" if dn else "上涨"}一级</span><span class="st {achip(x)}">{E(x["chip"])}</span>
+<span class="rr {"rd" if dn else "gn"}">距{lvn} {pct(x["dist"])}</span></div>
+<div class="px"><div><div class="lab">现价（{E(x["date"][5:])} 收盘）</div><div class="v">{fp(x["px"])}{chg_h}</div></div>
+<div class="rt">{lvn} <b>{fp(x["level"])}</b>（{deep["d"][5:]} 针尾）<br>{len(tch)} 触点 · {tch[0]["d"][5:]} → {tch[-1]["d"][5:]} · 跨 {x["span"]} 天<br>
+离 2 年{"高" if dn else "低"}点 <b>{pct(x["ddx"])}</b>{" · 200 日线向下" if dn and x["sl200"] < 0 else ""}</div></div>
+<div class="tags">{"".join(f"<span>{E(t)}</span>" for t in tags)}</div>
+<div class="lv"><div class="{"tr" if dn else "tu"}">触发<b>{fp(e["trigger"])}</b><i>收盘{"跌破" if dn else "站上"}即触发</i></div>
+<div class="gy">进场 1/3<b>{ent_v}</b><i>{ent_s}</i></div><div class="rt2">回踩挂 2/3<b>{fp(e["retest"][0])}–{fp(e["retest"][1])}</b><i>{rt_s}</i></div>
+<div class="sl">止损<b>{fp(e["stop"])}</b><i>{lvn} {"×" if dn else "÷"}1.06</i></div></div>
+<div class="hist">{E(x["proj_line"])}</div>
+{f'<div class="chart"><img src="file://{chart}"></div>' if chart and os.path.exists(chart) else ""}
+<div class="sum">{x["summary"]}</div></div>''')
 if items:
     H.append('<div class="hr"></div><div class="sec">形态扫描 <small>主观画线 · 只在通道下半部、有独立支撑处做多</small></div>')
 for i, it in enumerate(items, 1):
@@ -260,7 +333,7 @@ if readf(a.div):
 H.append(f'''<div class="foot"><b>口径</b>：形态盈亏比 =（目标2 − 入场）÷（入场 − 止损），≥2R 才列；只在通道下半部（对数位置 ≤50%）且有独立支撑处做多，不在上沿做多；
 现价高于入场 10% 以上不列；止损放在入场依托的支撑下方，盘中跌破即出（股票、加密相同）；⚡ = 昨天的止损被今天下影线扫掉、收盘收回。
 支撑位：入场 = 支撑 + 0.1ATR，止损 = 支撑 − 0.5ATR（多次测试的支撑 −0.8ATR），≥2.5R 才列。<br>
-<b>价格</b>：≥100万 用「万」取整，10万~100万 用「万」保留 1 位小数，≥50 取整，&lt;50 最多 1 位小数 · 现价为最近一个已收盘交易日{(f"（{data_d[5:]}）") if data_d else ""}，加密为台北 07:50 时的 UTC 日K</div>
+{ALFOOT}<b>价格</b>：≥100万 用「万」取整，10万~100万 用「万」保留 1 位小数，≥50 取整，&lt;50 最多 1 位小数 · 现价为最近一个已收盘交易日{(f"（{data_d[5:]}）") if data_d else ""}，加密为台北 07:50 时的 UTC 日K</div>
 </div></body></html>''')
 page = "\n".join(H)
 open(a.out + ".html", "w", encoding="utf-8").write(page)
