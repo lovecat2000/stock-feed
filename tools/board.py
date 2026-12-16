@@ -108,7 +108,6 @@ dup = {}
 for x in SUP:
     if any(it["sym"] == x["sym"] for it in items):
         dup[x["sym"]] = x
-SUP = [x for x in SUP if x["sym"] not in dup]
 # 形态警报(alert.py 输出): 没有文件或没有警报时整张图和以前完全一样
 AL = []
 if a.alerts and os.path.exists(os.path.join(a.alerts, "alerts.json")):
