@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True)
-for k in ("pat", "bars", "scan", "base-text", "event", "event-text", "div", "note", "alerts"):
+for k in ("pat", "bars", "scan", "base-text", "event", "event-text", "div", "note", "alerts", "plan"):
     ap.add_argument("--" + k, default="")
 a = ap.parse_args()
 E = html.escape
@@ -77,6 +77,54 @@ def md_block(title, text):
         i += 1
     return f'<div class="sec">{E(title)}</div><div class="mcard">{"".join(out)}</div>'
 
+
+
+PLAN_CSS = """.pl{--ac:#f0b90b}.pl h4{font-size:30px;font-weight:800;color:#f0b90b;margin:26px 0 10px}.pl h4:first-child{margin-top:4px}
+.pl li{font-size:27px;line-height:1.55;color:#c4c9d0;list-style:none;padding-left:26px;position:relative}
+.pl li::before{content:"";position:absolute;left:4px;top:17px;width:9px;height:9px;border-radius:50%;background:#5e6673}
+.pl p{font-size:27px;line-height:1.55;color:#c4c9d0}.pl b{color:#eaecef}.pl .cg{color:#0ecb81;font-weight:700}.pl .cr{color:#f6465d;font-weight:700}.pl .cy{color:#f0b90b;font-weight:700}
+.pt{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:26px}.pt td{padding:9px 8px;border-bottom:2px solid #22262d;color:#c4c9d0;line-height:1.45;vertical-align:top}
+.pt td:first-child{font-weight:800;color:#eaecef;white-space:nowrap;padding-right:26px;width:1%}.pt tr:last-child td{border-bottom:none}
+.pt.t2 td:first-child{color:#f0b90b}.pl .ft{margin-top:22px;font-size:23px;color:#5e6673;line-height:1.6}"""
+PLAN_KW = {"首选": "cg", "可做": "cg", "正常": "cg", "不追": "cr", "放弃": "cr", "不做": "cr", "试错": "cy", "挂单": "cy", "观察": "cy"}
+
+
+def plan_block(text):
+    """当日操作计划: ## 小标题 / - 列表 / 表格(首行表头不显示) / 注：开头 = 灰色脚注 / **加粗**; 单元格以关键词开头时自动上色"""
+    def il(s):
+        s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", E(s.strip()))
+        return s.replace("**", "")
+
+    def cell(s):
+        h = il(s)
+        for k, c in PLAN_KW.items():
+            if s.strip().startswith(k):
+                return f'<span class="{c}">{k}</span>' + h[len(E(k)):]
+        return h
+    out, lines, i = [], text.splitlines(), 0
+    while i < len(lines):
+        ln = lines[i].strip()
+        if ln.startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")]); i += 1
+            rows = [r for r in rows if not all(re.fullmatch(r":?-{2,}:?", c or "--") for c in r)][1:]
+            if rows:
+                n = max(len(r) for r in rows)
+                tr = "".join("<tr>" + "".join(f"<td>{cell(c) if j else il(c)}</td>" for j, c in enumerate(r + [""] * (n - len(r)))) + "</tr>" for r in rows)
+                out.append(f'<table class="pt{" t2" if n == 2 else ""}">{tr}</table>')
+            continue
+        if ln.startswith("##"):
+            out.append(f"<h4>{il(ln.lstrip('#'))}</h4>")
+        elif ln.startswith(("- ", "* ")):
+            out.append(f"<li>{il(ln[2:])}</li>")
+        elif ln.startswith("注："):
+            out.append(f'<div class="ft">{il(ln[2:])}</div>')
+        elif ln and ln != "---":
+            out.append(f"<p>{il(ln)}</p>")
+        i += 1
+    return ('<div class="hr"></div><div class="sec">当日操作计划 <small>据当日总榜与事件 · 非投资建议</small></div>'
+            f'<div class="card pl">{"".join(out)}</div>')
 
 # ---------- 数据 ----------
 pat = {}
@@ -226,7 +274,7 @@ ALFOOT = ("<b>形态警报</b>：地板型破位 / 天花板突破（2026-12-07 
 data_d = meta.get("bars_date") or max((v["t"][-1] for s, v in bars.items() if not s.endswith("-USD")), default="")
 n_all = len(items) + len(SUP)
 st_all = [it["status"] for it in items] + [sup_status(x)[0] for x in SUP]
-H = [f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}{CSS_AL if AL else ""}</style></head><body><div class="wrap">',
+H = [f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}{CSS_AL if AL else ""}{PLAN_CSS if readf(a.plan) else ""}</style></head><body><div class="wrap">',
      '<div class="kicker">机会总榜 · 形态 + 支撑位</div>', f'<div class="date">{NOW:%Y-%m-%d %H:%M}</div>',
      f'<div class="sub">{alert_head()}<b>{n_all} 只</b> ≥2R（按目标2） · 形态 {len(items)} · 支撑位 {len(SUP)}</div>', '<div class="legend">']
 if AL:
@@ -279,6 +327,8 @@ if skip or meta.get("muted"):
         txt += ("；" if txt else "") + "屏蔽中 " + "、".join(code(s) for s in meta["muted"])
     H.append(f'<div class="miss"><b>形态未入选</b>：{txt}</div>')
 H.append('</div>')
+if readf(a.plan):
+    H.append(plan_block(readf(a.plan)))
 if AL:
     H.append('<div class="hr"></div><div class="sec red">形态警报 <small>地板型破位 / 天花板突破 · 规则已定稿 · 状态变化时推送</small></div>')
 for x in AL:
