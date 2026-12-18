@@ -83,6 +83,7 @@ pat = {}
 if a.pat and os.path.exists(os.path.join(a.pat, "patterns.json")):
     pat = json.load(open(os.path.join(a.pat, "patterns.json"), encoding="utf-8"))
 items = pat.get("items", [])
+items = sorted(items, key=lambda x: (x["px"] - x["stop"]) / x["px"])  # 形态组: 按现价距止损, 近的在前(支撑位组仍按盈亏比)
 meta = pat.get("meta", {})
 bars = json.load(open(a.bars, encoding="utf-8"))["items"] if a.bars and os.path.exists(a.bars) else {}
 name2sym = {v.get("name", s): s for s, v in bars.items()}
@@ -135,6 +136,15 @@ def st_badge(status, note):
     return f'<span class="st {cls}">{"⚡ " if status == "扫止损收回" else ""}{E(status)}{(" " + E(note)) if note else ""}</span>'
 
 
+TS_MAX = 4.0  # 贴损率(现价距止损 %)不超过这个值才在总榜形态行显示
+
+
+def rr_badge(it):
+    d = round((it["px"] - it["stop"]) / it["px"] * 100, 1)
+    rr = f'<span class="rr">{it["rr"]:.1f}R</span>'
+    return f'<span class="rg"><span class="ts">贴损 {d:.1f}%</span>{rr}</span>' if d <= TS_MAX else rr
+
+
 def sup_status(x):
     g = x["entry"] / x["px"] - 1
     return ("可进场", "") if g >= -0.03 else ("等回踩", f"还差 {g * 100:.1f}%".replace("-", "−"))
@@ -159,6 +169,7 @@ body{width:1206px;background:#0b0e11;color:#eaecef;font-family:"Inter","Noto San
 .st{font-size:24px;padding:4px 14px;border-radius:10px;font-weight:700}.go{background:#0f3b2b;color:#2ee59d}.obs{background:#2b3139;color:#b7bdc6}
 .new{background:#3a3110;color:#f0b90b}.sw{background:#3a3110;color:#f0b90b;border:2px solid #f0b90b}
 .rr{margin-left:auto;background:#3a3110;color:#f0b90b;font-weight:800;font-size:32px;padding:6px 18px;border-radius:14px}
+.rg{margin-left:auto;display:flex;align-items:center;gap:16px}.rg .rr{margin-left:0}.ts{background:#2b3139;color:#b7bdc6;font-weight:700;font-size:26px;padding:6px 14px;border-radius:12px}
 .r2{font-size:26px;color:#848e9c;margin:10px 0 0 62px;line-height:1.45}.r2 b{color:#eaecef;font-weight:700}.warn{color:#f6465d;font-weight:700}
 .miss{font-size:24px;color:#5e6673;line-height:1.6;padding:18px 4px 6px}.miss b{color:#848e9c}.empty{font-size:26px;color:#848e9c;padding:14px 0 18px 62px}
 .card{background:#181a20;border:2px solid #23272f;border-radius:30px;padding:30px 30px 34px;margin-bottom:30px;position:relative;overflow:hidden}
@@ -226,7 +237,7 @@ for lab, cls in (("可进场", "l1"), ("扫止损收回", "l2"), ("等回踩", "
 if data_d:
     H.append(f'<span class="l4">数据 {data_d[5:]} 收盘</span>')
 H.append('</div><div class="hr"></div><div class="sec">总榜 <small>' + ('警报置顶 · 再形态、后支撑位' if AL else '先形态、后支撑位')
-         + ' · 组内按盈亏比排序</small></div><div class="rank">')
+         + ' · 形态按现价距止损 · 支撑位按盈亏比</small></div><div class="rank">')
 if AL:
     H.append(f'<div class="grp"><span class="gt g-a">形态警报</span><span class="gn">{len(AL)} 条 · 地板型破位 / 天花板突破</span></div>')
     for x in AL:
@@ -244,7 +255,7 @@ for i, it in enumerate(items, 1):
         x = dup[it["sym"]]; extra = f'<span class="src s-s">+支撑位 {fp(x["sup"])} · {x["rr"]:.1f}R</span>'
     H.append(f'<div class="row"><div class="r1"><span class="no">{i:02d}</span><span class="tk">{E(it["code"])}</span>'
              f'<span class="src s-p">{E(it.get("pat", ""))}</span>{extra}{NEWB if it.get("new") else ""}'
-             f'{st_badge(it["status"], it.get("status_note", ""))}<span class="rr">{it["rr"]:.1f}R</span></div>'
+             f'{st_badge(it["status"], it.get("status_note", ""))}{rr_badge(it)}</div>'
              f'<div class="r2">现价 <b>{fp(it["px"])}</b> · 入 <b>{fp(it["entry"])}</b> 损 <b>{fp(it["stop"])}</b> 标1 <b>{fp(it["t1"])}</b> '
              f'标2 <b>{fp(it["t2"])}</b> · 财报 {earn_txt(it.get("earn"), short=True)}</div></div>')
 H.append(f'<div class="grp"><span class="gt g-s">支撑位扫描</span><span class="gn">{len(SUP)} 只 · 量级关口 ≥2.5R</span></div>')
