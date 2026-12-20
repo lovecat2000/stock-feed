@@ -1,0 +1,976 @@
+{
+ "meta": {
+  "v": 3,
+  "generated": "2026-12-20T23:39:28+08:00",
+  "min_d": 1.0,
+  "bn_excl_n": 29,
+  "seconds": 97,
+  "sources": {
+   "okx": {
+    "ok": true,
+    "n": 24,
+    "raw": 24
+   },
+   "binance": {
+    "ok": true,
+    "n": 922
+   },
+   "xyz": {
+    "ok": true,
+    "n": 133
+   },
+   "bitget_px": {
+    "ok": true,
+    "n": 922
+   },
+   "bitget_split": {
+    "ok": true,
+    "n": 0
+   },
+   "bitget": {
+    "ok": true,
+    "n": 30,
+    "queried": 440,
+    "total": 440,
+    "failed": 0
+   }
+  }
+ },
+ "events": [
+  {
+   "base": "STRC",
+   "t": "2026-12-22T09:00:00+08:00",
+   "venues": {
+    "okx": 0.03,
+    "bitget": 0.03
+   },
+   "okx_size": "SMALL",
+   "ex": "2026-12-22",
+   "px": 94.22872018,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.03,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:STRC",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": -0.13
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "VST",
+   "t": "2026-12-22T09:00:00+08:00",
+   "venues": {
+    "okx": 0.231,
+    "bitget": 0.231
+   },
+   "okx_size": "SMALL",
+   "ex": "2026-12-22",
+   "px": 141.57,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.16,
+   "binance": "补",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "GFS",
+   "t": "2026-12-22T09:00:00+08:00",
+   "venues": {
+    "bitget": 0.12
+   },
+   "ex": "2026-12-22",
+   "px": 40.164,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.3,
+   "binance": "未上架",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "KWEB",
+   "t": "2026-12-22T09:00:00+08:00",
+   "venues": {
+    "bitget": 0.01185
+   },
+   "ex": "2026-12-22",
+   "px": 21.945,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.05,
+   "binance": "未上架",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "STRC",
+   "t": "2026-12-23T09:00:00+08:00",
+   "venues": {
+    "okx": 0.04
+   },
+   "okx_size": "SMALL",
+   "px": 94.22872018,
+   "first_seen": "12-20 23:26",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.04,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:STRC",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": -0.13
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "BITO",
+   "t": "2026-12-23T09:00:00+08:00",
+   "venues": {
+    "bitget": 0.032
+   },
+   "ex": "2026-12-23",
+   "px": 12.29,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.26,
+   "binance": "不补",
+   "flags": [
+    "与上次分配相同，可能是占位，不是已公布金额"
+   ],
+   "pairs": []
+  },
+  {
+   "base": "DHR",
+   "t": "2026-12-23T09:00:00+08:00",
+   "venues": {
+    "bitget": 0.4
+   },
+   "ex": "2026-12-23",
+   "px": 233.5,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.17,
+   "binance": "未上架",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "MDT",
+   "t": "2026-12-23T09:00:00+08:00",
+   "venues": {
+    "bitget": 0.72
+   },
+   "ex": "2026-12-23",
+   "px": 93.25505464,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.77,
+   "binance": "补",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "PBR",
+   "t": "2026-12-23T09:00:00+08:00",
+   "venues": {
+    "bitget": 0.210239
+   },
+   "ex": "2026-12-23",
+   "px": 16.125,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 1.3,
+   "binance": "未上架",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "QLD",
+   "t": "2026-12-23T09:00:00+08:00",
+   "venues": {
+    "bitget": 0.027
+   },
+   "ex": "2026-12-23",
+   "px": 77.02,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.04,
+   "binance": "未上架",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "QTUMETF",
+   "t": "2026-12-23T09:00:00+08:00",
+   "venues": {
+    "bitget": 0.4646
+   },
+   "ex": "2026-12-23",
+   "px": 134.02,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.35,
+   "binance": "未上架",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "SQQQ",
+   "t": "2026-12-23T09:00:00+08:00",
+   "venues": {
+    "bitget": 0.4734
+   },
+   "ex": "2026-12-23",
+   "px": 39.41607903,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 1.2,
+   "binance": "不补",
+   "flags": [
+    "与上次分配相同，可能是占位，不是已公布金额"
+   ],
+   "pairs": [
+    "多 Bitget / 空 Binance SQQQUSDT"
+   ]
+  },
+  {
+   "base": "STXSTOCK",
+   "t": "2026-12-23T09:00:00+08:00",
+   "venues": {
+    "bitget": 0.76
+   },
+   "ex": "2026-12-23",
+   "px": 608.28,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.12,
+   "binance": "未上架",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "TBT",
+   "t": "2026-12-23T09:00:00+08:00",
+   "venues": {
+    "bitget": 0.227
+   },
+   "ex": "2026-12-23",
+   "px": 38.81,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.58,
+   "binance": "不补",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "TQQQ",
+   "t": "2026-12-23T09:00:00+08:00",
+   "venues": {
+    "bitget": 0.156
+   },
+   "ex": "2026-12-23",
+   "px": 53.76541595,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.29,
+   "binance": "不补",
+   "xyz": {
+    "name": "xyz:TQQQ",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": -0.02
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "STRC",
+   "t": "2026-12-24T09:00:00+08:00",
+   "venues": {
+    "okx": 0.12
+   },
+   "okx_size": "SMALL",
+   "px": 94.22872018,
+   "first_seen": "12-20 23:26",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.13,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:STRC",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": -0.13
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "GE",
+   "t": "2026-12-25T06:00:00+08:00",
+   "venues": {
+    "okx": 0.47
+   },
+   "okx_size": "SMALL",
+   "px": 339.48,
+   "first_seen": "12-20 23:26",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.14,
+   "binance": "未上架",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "MU",
+   "t": "2026-12-25T06:00:00+08:00",
+   "venues": {
+    "okx": 0.15
+   },
+   "okx_size": "SMALL",
+   "px": 796.85636977,
+   "first_seen": "12-20 23:26",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.02,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:MU",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": 0.09
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "STRC",
+   "t": "2026-12-25T06:00:00+08:00",
+   "venues": {
+    "okx": 0.03
+   },
+   "okx_size": "SMALL",
+   "px": 94.22872018,
+   "first_seen": "12-20 23:26",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.03,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:STRC",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": -0.13
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "STRC",
+   "t": "2026-12-29T09:00:00+08:00",
+   "venues": {
+    "okx": 0.03
+   },
+   "okx_size": "SMALL",
+   "px": 94.22872018,
+   "first_seen": "12-20 23:26",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.03,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:STRC",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": -0.13
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "STRC",
+   "t": "2026-12-30T09:00:00+08:00",
+   "venues": {
+    "okx": 0.03
+   },
+   "okx_size": "SMALL",
+   "px": 94.22872018,
+   "first_seen": "12-20 23:26",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.03,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:STRC",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": -0.13
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "BIDU",
+   "t": "2026-12-31T09:00:00+08:00",
+   "venues": {
+    "okx": 0.44
+   },
+   "okx_size": "SMALL",
+   "px": 62.27,
+   "first_seen": "12-20 23:26",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.71,
+   "binance": "未上架",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "MPWR",
+   "t": "2026-12-31T09:00:00+08:00",
+   "venues": {
+    "okx": 2.0
+   },
+   "okx_size": "SMALL",
+   "px": null,
+   "first_seen": "12-20 23:26",
+   "new": true,
+   "changed": [],
+   "d_pct": null,
+   "binance": "未上架",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "STRC",
+   "t": "2026-12-31T09:00:00+08:00",
+   "venues": {
+    "okx": 0.14
+   },
+   "okx_size": "SMALL",
+   "px": 94.22872018,
+   "first_seen": "12-20 23:26",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.15,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:STRC",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": -0.13
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "DE",
+   "t": "2026-12-31T09:00:00+08:00",
+   "venues": {
+    "bitget": 1.7
+   },
+   "ex": "2026-12-31",
+   "px": 623.58,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.27,
+   "binance": "未上架",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "STRC",
+   "t": "2027-01-01T09:00:00+08:00",
+   "venues": {
+    "okx": 0.03
+   },
+   "okx_size": "SMALL",
+   "px": 94.22872018,
+   "first_seen": "12-20 23:26",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.03,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:STRC",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": -0.13
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "CSCO",
+   "t": "2027-01-01T09:00:00+08:00",
+   "venues": {
+    "okx": 0.42,
+    "bitget": 0.42
+   },
+   "okx_size": "SMALL",
+   "ex": "2027-01-04",
+   "px": 130.31771511,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.32,
+   "binance": "补",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "APD",
+   "t": "2027-01-01T09:00:00+08:00",
+   "venues": {
+    "bitget": 1.81
+   },
+   "ex": "2027-01-04",
+   "px": 289.52,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.63,
+   "binance": "未上架",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "STRC",
+   "t": "2027-01-05T09:00:00+08:00",
+   "venues": {
+    "okx": 0.03
+   },
+   "okx_size": "SMALL",
+   "px": 94.22872018,
+   "first_seen": "12-20 23:26",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.03,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:STRC",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": -0.13
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "ITUB",
+   "t": "2027-01-05T09:00:00+08:00",
+   "venues": {
+    "bitget": 0.003277
+   },
+   "ex": "2027-01-05",
+   "px": 6.746,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.05,
+   "binance": "未上架",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "JPM",
+   "t": "2027-01-06T09:00:00+08:00",
+   "venues": {
+    "okx": 1.65,
+    "bitget": 1.65
+   },
+   "okx_size": "SMALL",
+   "ex": "2027-01-06",
+   "px": 305.47456821,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.54,
+   "binance": "补",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "STRC",
+   "t": "2027-01-06T09:00:00+08:00",
+   "venues": {
+    "okx": 0.04
+   },
+   "okx_size": "SMALL",
+   "px": 94.22872018,
+   "first_seen": "12-20 23:26",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.04,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:STRC",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": -0.13
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "CMCSA",
+   "t": "2027-01-06T09:00:00+08:00",
+   "venues": {
+    "bitget": 0.33
+   },
+   "ex": "2027-01-06",
+   "px": 26.649,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 1.24,
+   "binance": "未上架",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "STRC",
+   "t": "2027-01-07T09:00:00+08:00",
+   "venues": {
+    "okx": 0.03
+   },
+   "okx_size": "SMALL",
+   "px": 94.22872018,
+   "first_seen": "12-20 23:26",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.03,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:STRC",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": -0.13
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "MRVL",
+   "t": "2027-01-08T09:00:00+08:00",
+   "venues": {
+    "okx": 0.06,
+    "bitget": 0.06
+   },
+   "okx_size": "SMALL",
+   "ex": "2027-01-08",
+   "px": 173.45814805,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.03,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:MRVL",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": 0.02
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "INTU",
+   "t": "2027-01-08T09:00:00+08:00",
+   "venues": {
+    "okx": 1.38
+   },
+   "okx_size": "SMALL",
+   "px": null,
+   "first_seen": "12-20 23:26",
+   "new": true,
+   "changed": [],
+   "d_pct": null,
+   "binance": "未上架",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "STRC",
+   "t": "2027-01-08T09:00:00+08:00",
+   "venues": {
+    "okx": 0.1
+   },
+   "okx_size": "SMALL",
+   "px": 94.22872018,
+   "first_seen": "12-20 23:26",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.11,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:STRC",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": -0.13
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "ORCL",
+   "t": "2027-01-08T09:00:00+08:00",
+   "venues": {
+    "okx": 0.5
+   },
+   "okx_size": "SMALL",
+   "px": 120.18,
+   "first_seen": "12-20 23:26",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.42,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:ORCL",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": -0.05
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "MA",
+   "t": "2027-01-08T09:00:00+08:00",
+   "venues": {
+    "bitget": 1.0
+   },
+   "ex": "2027-01-08",
+   "px": 652.9,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.15,
+   "binance": "未上架",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "NTAP",
+   "t": "2027-01-08T09:00:00+08:00",
+   "venues": {
+    "bitget": 0.52
+   },
+   "ex": "2027-01-08",
+   "px": 198.25,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.26,
+   "binance": "未上架",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "STRC",
+   "t": "2027-01-09T09:00:00+08:00",
+   "venues": {
+    "okx": 0.03
+   },
+   "okx_size": "SMALL",
+   "px": 94.22872018,
+   "first_seen": "12-20 23:26",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.03,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:STRC",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": -0.13
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "STRC",
+   "t": "2027-01-12T09:00:00+08:00",
+   "venues": {
+    "okx": 0.04
+   },
+   "okx_size": "SMALL",
+   "px": 94.22872018,
+   "first_seen": "12-20 23:26",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.04,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:STRC",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": -0.13
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "ABBV",
+   "t": "2027-01-15T09:00:00+08:00",
+   "venues": {
+    "bitget": 1.82
+   },
+   "ex": "2027-01-15",
+   "px": 284.97161756,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.64,
+   "binance": "补",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "DELL",
+   "t": "2027-01-16T09:00:00+08:00",
+   "venues": {
+    "bitget": 0.63
+   },
+   "ex": "2027-01-19",
+   "px": 352.57427481,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.18,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:DELL",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": 0.0
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "PFE",
+   "t": "2027-01-22T09:00:00+08:00",
+   "venues": {
+    "bitget": 0.43
+   },
+   "ex": "2027-01-22",
+   "px": 25.87340949,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 1.66,
+   "binance": "补",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "AMGN",
+   "t": "2027-02-12T09:00:00+08:00",
+   "venues": {
+    "bitget": 2.64
+   },
+   "ex": "2027-02-12",
+   "px": 474.82084917,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.56,
+   "binance": "补",
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "LLY",
+   "t": "2027-02-12T09:00:00+08:00",
+   "venues": {
+    "bitget": 1.99
+   },
+   "ex": "2027-02-12",
+   "px": 1320.18396675,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.15,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:LLY",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": -0.04
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "MSFT",
+   "t": "2027-02-18T09:00:00+08:00",
+   "venues": {
+    "bitget": 0.98
+   },
+   "ex": "2027-02-18",
+   "px": 453.58,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.22,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:MSFT",
+    "lev": 20,
+    "bound_pct": 5.0,
+    "disc_pct": -0.05
+   },
+   "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "AMAT",
+   "t": "2027-02-25T09:00:00+08:00",
+   "venues": {
+    "bitget": 0.53
+   },
+   "ex": "2027-02-25",
+   "px": 327.56258287,
+   "first_seen": "12-20 23:21",
+   "new": true,
+   "changed": [],
+   "d_pct": 0.16,
+   "binance": "补",
+   "xyz": {
+    "name": "xyz:AMAT",
+    "lev": 10,
+    "bound_pct": 10.0,
+    "disc_pct": 0.0
+   },
+   "flags": [],
+   "pairs": []
+  }
+ ],
+ "splits_pending": [],
+ "okx_other": [],
+ "settled_7d": []
+}
