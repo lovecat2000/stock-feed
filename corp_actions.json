@@ -1,15 +1,15 @@
 {
  "meta": {
   "v": 3,
-  "generated": "2026-12-22T06:30:00+08:00",
+  "generated": "2026-12-22T08:24:00+08:00",
   "min_d": 1.0,
   "bn_excl_n": 29,
   "seconds": 94,
   "sources": {
    "okx": {
     "ok": true,
-    "n": 24,
-    "raw": 24
+    "n": 25,
+    "raw": 25
    },
    "binance": {
     "ok": true,
@@ -46,7 +46,7 @@
    },
    "okx_size": "SMALL",
    "ex": "2026-12-22",
-   "px": 96.75,
+   "px": 96.31,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -56,9 +56,29 @@
     "name": "xyz:STRC",
     "lev": 10,
     "bound_pct": 10.0,
-    "disc_pct": -0.13
+    "disc_pct": -0.1
    },
    "flags": [],
+   "pairs": []
+  },
+  {
+   "base": "KWEB",
+   "t": "2026-12-22T09:00:00+08:00",
+   "venues": {
+    "okx": 0.011176,
+    "bitget": 0.01185
+   },
+   "okx_size": "SMALL",
+   "ex": "2026-12-22",
+   "px": 22.25,
+   "first_seen": "12-20 23:21",
+   "new": false,
+   "changed": [],
+   "d_pct": 0.05,
+   "binance": "未上架",
+   "flags": [
+    "两所金额不一致"
+   ],
    "pairs": []
   },
   {
@@ -70,7 +90,7 @@
    },
    "okx_size": "SMALL",
    "ex": "2026-12-22",
-   "px": 148.66932979,
+   "px": 148.81282612,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -86,27 +106,11 @@
     "bitget": 0.12
    },
    "ex": "2026-12-22",
-   "px": 39.669,
+   "px": 39.637,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
    "d_pct": 0.3,
-   "binance": "未上架",
-   "flags": [],
-   "pairs": []
-  },
-  {
-   "base": "KWEB",
-   "t": "2026-12-22T09:00:00+08:00",
-   "venues": {
-    "bitget": 0.01185
-   },
-   "ex": "2026-12-22",
-   "px": 22.26,
-   "first_seen": "12-20 23:21",
-   "new": false,
-   "changed": [],
-   "d_pct": 0.05,
    "binance": "未上架",
    "flags": [],
    "pairs": []
@@ -118,7 +122,7 @@
     "okx": 0.04
    },
    "okx_size": "SMALL",
-   "px": 96.75,
+   "px": 96.31,
    "first_seen": "12-20 23:26",
    "new": false,
    "changed": [],
@@ -128,7 +132,7 @@
     "name": "xyz:STRC",
     "lev": 10,
     "bound_pct": 10.0,
-    "disc_pct": -0.13
+    "disc_pct": -0.1
    },
    "flags": [],
    "pairs": []
@@ -140,7 +144,7 @@
     "bitget": 0.032
    },
    "ex": "2026-12-23",
-   "px": 11.91745566,
+   "px": 11.92012159,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -158,7 +162,7 @@
     "bitget": 0.4
    },
    "ex": "2026-12-23",
-   "px": 238.58,
+   "px": 238.6,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -174,7 +178,7 @@
     "bitget": 0.72
    },
    "ex": "2026-12-23",
-   "px": 92.62437942,
+   "px": 92.76,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -190,7 +194,7 @@
     "bitget": 0.210239
    },
    "ex": "2026-12-23",
-   "px": 16.464,
+   "px": 16.447,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -206,7 +210,7 @@
     "bitget": 0.027
    },
    "ex": "2026-12-23",
-   "px": 77.26,
+   "px": 77.33,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -238,11 +242,11 @@
     "bitget": 0.4734
    },
    "ex": "2026-12-23",
-   "px": 39.34,
+   "px": 39.26,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
-   "d_pct": 1.2,
+   "d_pct": 1.21,
    "binance": "不补",
    "flags": [
     "与上次分配相同，可能是占位，不是已公布金额"
@@ -258,7 +262,7 @@
     "bitget": 0.76
    },
    "ex": "2026-12-23",
-   "px": 609.26,
+   "px": 609.21,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -274,7 +278,7 @@
     "bitget": 0.227
    },
    "ex": "2026-12-23",
-   "px": 39.41957494,
+   "px": 39.39,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -290,7 +294,7 @@
     "bitget": 0.156
    },
    "ex": "2026-12-23",
-   "px": 53.96398717,
+   "px": 54.01752292,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -312,7 +316,7 @@
     "okx": 0.12
    },
    "okx_size": "SMALL",
-   "px": 96.75,
+   "px": 96.31,
    "first_seen": "12-20 23:26",
    "new": false,
    "changed": [],
@@ -322,7 +326,7 @@
     "name": "xyz:STRC",
     "lev": 10,
     "bound_pct": 10.0,
-    "disc_pct": -0.13
+    "disc_pct": -0.1
    },
    "flags": [],
    "pairs": []
@@ -334,7 +338,7 @@
     "okx": 0.47
    },
    "okx_size": "SMALL",
-   "px": 349.32,
+   "px": 349.34,
    "first_seen": "12-20 23:26",
    "new": false,
    "changed": [],
@@ -350,7 +354,7 @@
     "okx": 0.15
    },
    "okx_size": "SMALL",
-   "px": 796.92,
+   "px": 795.93,
    "first_seen": "12-20 23:26",
    "new": false,
    "changed": [],
@@ -360,7 +364,7 @@
     "name": "xyz:MU",
     "lev": 10,
     "bound_pct": 10.0,
-    "disc_pct": 0.0
+    "disc_pct": -0.02
    },
    "flags": [],
    "pairs": []
@@ -372,7 +376,7 @@
     "okx": 0.03
    },
    "okx_size": "SMALL",
-   "px": 96.75,
+   "px": 96.31,
    "first_seen": "12-20 23:26",
    "new": false,
    "changed": [],
@@ -382,7 +386,7 @@
     "name": "xyz:STRC",
     "lev": 10,
     "bound_pct": 10.0,
-    "disc_pct": -0.13
+    "disc_pct": -0.1
    },
    "flags": [],
    "pairs": []
@@ -394,7 +398,7 @@
     "okx": 0.03
    },
    "okx_size": "SMALL",
-   "px": 96.75,
+   "px": 96.31,
    "first_seen": "12-20 23:26",
    "new": false,
    "changed": [],
@@ -404,7 +408,7 @@
     "name": "xyz:STRC",
     "lev": 10,
     "bound_pct": 10.0,
-    "disc_pct": -0.13
+    "disc_pct": -0.1
    },
    "flags": [],
    "pairs": []
@@ -416,7 +420,7 @@
     "okx": 0.03
    },
    "okx_size": "SMALL",
-   "px": 96.75,
+   "px": 96.31,
    "first_seen": "12-20 23:26",
    "new": false,
    "changed": [],
@@ -426,7 +430,7 @@
     "name": "xyz:STRC",
     "lev": 10,
     "bound_pct": 10.0,
-    "disc_pct": -0.13
+    "disc_pct": -0.1
    },
    "flags": [],
    "pairs": []
@@ -438,7 +442,7 @@
     "okx": 0.44
    },
    "okx_size": "SMALL",
-   "px": 63.3,
+   "px": 63.28,
    "first_seen": "12-20 23:26",
    "new": false,
    "changed": [],
@@ -470,17 +474,17 @@
     "okx": 0.14
    },
    "okx_size": "SMALL",
-   "px": 96.75,
+   "px": 96.31,
    "first_seen": "12-20 23:26",
    "new": false,
    "changed": [],
-   "d_pct": 0.14,
+   "d_pct": 0.15,
    "binance": "补",
    "xyz": {
     "name": "xyz:STRC",
     "lev": 10,
     "bound_pct": 10.0,
-    "disc_pct": -0.13
+    "disc_pct": -0.1
    },
    "flags": [],
    "pairs": []
@@ -492,7 +496,7 @@
     "bitget": 1.7
    },
    "ex": "2026-12-31",
-   "px": 625.82,
+   "px": 627.56,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -508,7 +512,7 @@
     "okx": 0.03
    },
    "okx_size": "SMALL",
-   "px": 96.75,
+   "px": 96.31,
    "first_seen": "12-20 23:26",
    "new": false,
    "changed": [],
@@ -518,7 +522,7 @@
     "name": "xyz:STRC",
     "lev": 10,
     "bound_pct": 10.0,
-    "disc_pct": -0.13
+    "disc_pct": -0.1
    },
    "flags": [],
    "pairs": []
@@ -532,7 +536,7 @@
    },
    "okx_size": "SMALL",
    "ex": "2027-01-04",
-   "px": 131.52852983,
+   "px": 131.9337927,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -564,7 +568,7 @@
     "okx": 0.03
    },
    "okx_size": "SMALL",
-   "px": 96.75,
+   "px": 96.31,
    "first_seen": "12-20 23:26",
    "new": false,
    "changed": [],
@@ -574,7 +578,7 @@
     "name": "xyz:STRC",
     "lev": 10,
     "bound_pct": 10.0,
-    "disc_pct": -0.13
+    "disc_pct": -0.1
    },
    "flags": [],
    "pairs": []
@@ -586,7 +590,7 @@
     "bitget": 0.003277
    },
    "ex": "2027-01-05",
-   "px": 6.905,
+   "px": 6.912,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -604,7 +608,7 @@
    },
    "okx_size": "SMALL",
    "ex": "2027-01-06",
-   "px": 306.41486516,
+   "px": 306.41648025,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -620,7 +624,7 @@
     "okx": 0.04
    },
    "okx_size": "SMALL",
-   "px": 96.75,
+   "px": 96.31,
    "first_seen": "12-20 23:26",
    "new": false,
    "changed": [],
@@ -630,7 +634,7 @@
     "name": "xyz:STRC",
     "lev": 10,
     "bound_pct": 10.0,
-    "disc_pct": -0.13
+    "disc_pct": -0.1
    },
    "flags": [],
    "pairs": []
@@ -642,7 +646,7 @@
     "bitget": 0.33
    },
    "ex": "2027-01-06",
-   "px": 26.264,
+   "px": 26.288,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -658,7 +662,7 @@
     "okx": 0.03
    },
    "okx_size": "SMALL",
-   "px": 96.75,
+   "px": 96.31,
    "first_seen": "12-20 23:26",
    "new": false,
    "changed": [],
@@ -668,7 +672,7 @@
     "name": "xyz:STRC",
     "lev": 10,
     "bound_pct": 10.0,
-    "disc_pct": -0.13
+    "disc_pct": -0.1
    },
    "flags": [],
    "pairs": []
@@ -682,7 +686,7 @@
    },
    "okx_size": "SMALL",
    "ex": "2027-01-08",
-   "px": 173.3375262,
+   "px": 173.43433705,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -720,7 +724,7 @@
     "okx": 0.1
    },
    "okx_size": "SMALL",
-   "px": 96.75,
+   "px": 96.31,
    "first_seen": "12-20 23:26",
    "new": false,
    "changed": [],
@@ -730,7 +734,7 @@
     "name": "xyz:STRC",
     "lev": 10,
     "bound_pct": 10.0,
-    "disc_pct": -0.13
+    "disc_pct": -0.1
    },
    "flags": [],
    "pairs": []
@@ -742,7 +746,7 @@
     "okx": 0.5
    },
    "okx_size": "SMALL",
-   "px": 121.06443067,
+   "px": 121.27,
    "first_seen": "12-20 23:26",
    "new": false,
    "changed": [],
@@ -752,7 +756,7 @@
     "name": "xyz:ORCL",
     "lev": 10,
     "bound_pct": 10.0,
-    "disc_pct": 0.09
+    "disc_pct": 0.05
    },
    "flags": [],
    "pairs": []
@@ -764,7 +768,7 @@
     "bitget": 1.0
    },
    "ex": "2027-01-08",
-   "px": 658.58,
+   "px": 658.57,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -780,7 +784,7 @@
     "bitget": 0.52
    },
    "ex": "2027-01-08",
-   "px": 198.63,
+   "px": 198.59,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -796,7 +800,7 @@
     "okx": 0.03
    },
    "okx_size": "SMALL",
-   "px": 96.75,
+   "px": 96.31,
    "first_seen": "12-20 23:26",
    "new": false,
    "changed": [],
@@ -806,7 +810,7 @@
     "name": "xyz:STRC",
     "lev": 10,
     "bound_pct": 10.0,
-    "disc_pct": -0.13
+    "disc_pct": -0.1
    },
    "flags": [],
    "pairs": []
@@ -818,7 +822,7 @@
     "okx": 0.04
    },
    "okx_size": "SMALL",
-   "px": 96.75,
+   "px": 96.31,
    "first_seen": "12-20 23:26",
    "new": false,
    "changed": [],
@@ -828,7 +832,7 @@
     "name": "xyz:STRC",
     "lev": 10,
     "bound_pct": 10.0,
-    "disc_pct": -0.13
+    "disc_pct": -0.1
    },
    "flags": [],
    "pairs": []
@@ -840,7 +844,7 @@
     "bitget": 1.82
    },
    "ex": "2027-01-15",
-   "px": 287.67,
+   "px": 287.78,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -856,7 +860,7 @@
     "bitget": 0.63
    },
    "ex": "2027-01-19",
-   "px": 354.29,
+   "px": 354.43,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -866,7 +870,7 @@
     "name": "xyz:DELL",
     "lev": 10,
     "bound_pct": 10.0,
-    "disc_pct": 0.06
+    "disc_pct": -0.07
    },
    "flags": [],
    "pairs": []
@@ -878,7 +882,7 @@
     "bitget": 0.43
    },
    "ex": "2027-01-22",
-   "px": 26.16,
+   "px": 26.17,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -894,7 +898,7 @@
     "bitget": 2.64
    },
    "ex": "2027-02-12",
-   "px": 470.67,
+   "px": 470.55292058,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -910,7 +914,7 @@
     "bitget": 1.99
    },
    "ex": "2027-02-12",
-   "px": 1317.21862478,
+   "px": 1317.73212272,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -920,7 +924,7 @@
     "name": "xyz:LLY",
     "lev": 10,
     "bound_pct": 10.0,
-    "disc_pct": 0.0
+    "disc_pct": 0.05
    },
    "flags": [],
    "pairs": []
@@ -932,7 +936,7 @@
     "bitget": 0.98
    },
    "ex": "2027-02-18",
-   "px": 460.47611904,
+   "px": 460.91315865,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -954,7 +958,7 @@
     "bitget": 0.53
    },
    "ex": "2027-02-25",
-   "px": 314.60302554,
+   "px": 314.86,
    "first_seen": "12-20 23:21",
    "new": false,
    "changed": [],
@@ -964,7 +968,7 @@
     "name": "xyz:AMAT",
     "lev": 10,
     "bound_pct": 10.0,
-    "disc_pct": 0.01
+    "disc_pct": -0.06
    },
    "flags": [],
    "pairs": []
